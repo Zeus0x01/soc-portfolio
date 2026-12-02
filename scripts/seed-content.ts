@@ -165,7 +165,7 @@ async function main(): Promise<void> {
     const settings = {
       siteName: SITE_NAME,
       description: SITE_DESCRIPTION,
-      footerNote: "built with Next.js · Neon",
+      footerNote: "",
       contactEmail: "",
     };
 

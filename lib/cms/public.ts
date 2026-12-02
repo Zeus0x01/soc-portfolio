@@ -310,7 +310,7 @@ export async function getPublicSiteSettings(): Promise<SiteSettingsData> {
   return {
     siteName: data.siteName ?? SITE_NAME,
     description: data.description ?? SITE_DESCRIPTION,
-    footerNote: data.footerNote ?? "built with Next.js · Neon",
+    footerNote: data.footerNote ?? "",
     contactEmail: data.contactEmail ?? "",
   };
 }
