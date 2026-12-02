@@ -252,13 +252,28 @@ external images or demo assets are used.
 
 Vercel, zero config. Build command `npm run build`, output `.next`.
 
+Current deployment:
+
+- GitHub: <https://github.com/Zeus0x01/soc-portfolio>
+- Production: <https://soc-portfolio-sigma.vercel.app>
+- Vercel project: `soc-portfolio` (connected to `main`; pushes deploy to
+  production automatically)
+
 1. Create the Neon project and branch, then pull its env vars into the Vercel
    project (or `.env.local` for a local production run).
 2. Run `npm run db:migrate` and, if needed, `npm run db:seed`.
 3. Create the owner user in Neon Auth and set `ADMIN_EMAILS`.
-4. Set `NEXT_PUBLIC_SITE_URL` to the production origin so canonical URLs,
+4. Add the production origin to Neon Auth trusted domains, or sign-in returns
+   `INVALID_ORIGIN`:
+
+   ```bash
+   neon neon-auth domain add https://soc-portfolio-sigma.vercel.app
+   neon neon-auth domain list
+   ```
+
+5. Set `NEXT_PUBLIC_SITE_URL` to the production origin so canonical URLs,
    Open Graph, `sitemap.xml` and `robots.txt` point at the real domain.
-5. Keep the `uploads` bucket private; public reads go through `/api/media/<id>`.
+6. Keep the `uploads` bucket private; public reads go through `/api/media/<id>`.
 
 ## Known limitations and content gaps
 
