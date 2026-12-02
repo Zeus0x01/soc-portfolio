@@ -17,7 +17,7 @@ type PublicPostRow = {
   slug: string;
   title: string;
   excerpt: string;
-  body: string;
+  body?: string;
   dir: Dir;
   reading_minutes: number;
   date: string;
@@ -41,7 +41,6 @@ const PUBLIC_POST_SELECT = `
   p.slug,
   p.title,
   p.excerpt,
-  p.body,
   p.dir,
   p.reading_minutes,
   coalesce(p.published_at, p.scheduled_for)::text as date,
@@ -100,7 +99,7 @@ export async function getPublicNote(
 ): Promise<{ meta: PostMeta; body: string } | undefined> {
   const { rows } = await query<PublicPostRow>(
     `
-      select ${PUBLIC_POST_SELECT}
+      select ${PUBLIC_POST_SELECT}, p.body
       from posts p
       join categories c on c.id = p.category_id
       left join post_tags pt on pt.post_id = p.id
@@ -115,7 +114,7 @@ export async function getPublicNote(
   const row = rows[0];
   if (!row) return undefined;
 
-  return { meta: toPostMeta(row), body: row.body };
+  return { meta: toPostMeta(row), body: row.body ?? "" };
 }
 
 export async function listPublicCategories(): Promise<Category[]> {

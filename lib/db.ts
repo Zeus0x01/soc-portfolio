@@ -28,14 +28,18 @@ function connectionString(): string {
   return url.toString();
 }
 
+const isBuild = process.env.NEXT_PHASE === "phase-production-build";
+
 export const pool =
   globalForDb.__socPool ??
   new Pool({
     connectionString: connectionString(),
     ssl: { rejectUnauthorized: true },
-    max: 5,
+    // Next prerenders pages in parallel workers. Keep each worker to one
+    // connection so a build cannot exhaust the pooled Neon endpoint.
+    max: isBuild ? 1 : 5,
     idleTimeoutMillis: 10_000,
-    connectionTimeoutMillis: 10_000,
+    connectionTimeoutMillis: isBuild ? 60_000 : 10_000,
   });
 
 if (process.env.NODE_ENV !== "production") {

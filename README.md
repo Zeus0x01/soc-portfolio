@@ -277,11 +277,11 @@ Current deployment:
 
 ## Known limitations and content gaps
 
-- The profile, experience, certifications and projects still contain the
-  original placeholder copy. Edit them in `/admin/profile`,
-  `/admin/experience`, `/admin/certifications` and `/admin/projects`.
-- The tags table is empty until a note has tags. Add tags in the post editor;
-  empty tags are hidden publicly.
+- The profile, experience, certifications and projects are seeded from
+  `lib/profile.ts`; edit them in `/admin/profile`, `/admin/experience`,
+  `/admin/certifications` and `/admin/projects`.
+- Tags are populated from the imported notes. Add or remove them in the post
+  editor; empty tags are hidden publicly.
 - Project body markdown and post cover images are stored in the CMS, but the
   current public templates use the project summary/tags/link and do not render a
   project detail page or an article hero cover. Add the corresponding public UI

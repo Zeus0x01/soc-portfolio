@@ -1,10 +1,8 @@
 /**
- * Every word on the portfolio page comes from this file.
+ * Default portfolio content.
  *
- * Everything below is placeholder copy so the layout has something to show.
- * It is only used to seed an empty database; after that the profile is edited
- * in /admin/profile. No component hard-codes personal content, and nothing
- * here is pulled from your notes.
+ * The database is the source of truth after the first seed. This file is only
+ * used by `npm run db:seed` on an empty database.
  *
  * Rules:
  * - `summary` is the only text above the fold. Two sentences, max.
@@ -85,22 +83,18 @@ export type Profile = {
 };
 
 export const profile: Profile = {
-  name: "YOUR NAME",
-  role: "SOC Analyst · Blue Team · Detection Engineering",
-  location: "Cairo, Egypt",
+  name: "Ahmed Hamdy",
+  role: "SOC Analyst · Blue Team · Detection & Response",
+  location: "Giza, Egypt",
   summary:
-    "I investigate alerts on Windows estates, write detections that survive contact with production, and document the work so the next analyst does not start from zero.",
-  cv: { label: "download cv", href: "#" },
-  links: [
-    { label: "github", href: "https://github.com/your-handle" },
-    { label: "linkedin", href: "https://linkedin.com/in/your-handle" },
-    { label: "email", href: "mailto:you@example.com" },
-  ],
+    "Cybersecurity enthusiast focused on SOC operations, security monitoring, and GRC. I investigate alerts across Windows, network, and email telemetry, then document the work so the next analyst can reproduce it.",
+  cv: { label: "read the notes", href: "/blog" },
+  links: [{ label: "github", href: "https://github.com/Zeus0x01" }],
 
   about: {
     intro: [
-      "A short paragraph about how you got into security and what you actually do day to day.",
-      "A second paragraph: the incidents you like working, how you document them, and what you are learning right now.",
+      "I am a cybersecurity enthusiast focused on SOC operations, security monitoring, and GRC. My hands-on work covers log analysis, network traffic, phishing investigations, and Windows event logs using Splunk, Microsoft Sentinel, Zeek, Snort, and Volatility.",
+      "I recently completed a practical ISO/IEC 27001:2022 ISMS implementation for a fictional e-commerce platform and finished in the top 10 of dPhish CTF 2026. I publish my investigation notes, course summaries, and CTF write-ups here.",
     ],
     approach: [
       "Start from the log source, not the alert title. If the evidence cannot be reproduced, it is not an incident yet.",
@@ -112,119 +106,162 @@ export const profile: Profile = {
       "Detection engineering",
       "Threat hunting",
       "DFIR",
+      "GRC",
     ],
   },
 
   stats: [
-    { value: "00", label: "years in the soc" },
-    { value: "000", label: "alerts triaged" },
-    { value: "00", label: "detections shipped" },
-    { value: "00", label: "notes published" },
+    { value: "10", label: "top 10 · dphish ctf" },
+    { value: "26", label: "notes published" },
+    { value: "10", label: "courses & certs" },
+    { value: "01", label: "isms project" },
   ],
 
   skills: [
     {
-      title: "SIEM",
-      items: ["Splunk", "Sentinel", "Elastic", "SPL", "KQL"],
+      title: "SIEM & Forensics",
+      items: [
+        "Splunk",
+        "ELK Stack",
+        "Microsoft Sentinel",
+        "Autopsy",
+        "Volatility",
+      ],
     },
     {
-      title: "Windows Security",
-      items: ["Sysmon", "Event logs", "Defender", "PowerShell logs"],
+      title: "Network Security",
+      items: ["Wireshark", "Snort", "Zeek", "Suricata", "NetworkMiner"],
     },
     {
-      title: "Network Analysis",
-      items: ["Wireshark", "Zeek", "Suricata", "DNS logs"],
+      title: "Threat Intel & OSINT",
+      items: ["OpenCTI", "VirusTotal", "MISP", "YARA", "OSINT"],
     },
     {
-      title: "Threat Hunting",
-      items: ["MITRE ATT&CK", "Sigma", "YARA", "Atomic Red Team"],
+      title: "GRC & Compliance",
+      items: [
+        "ISO/IEC 27001:2022",
+        "Risk assessment",
+        "SoA",
+        "ISMS documentation",
+      ],
     },
     {
-      title: "DFIR",
-      items: ["Volatility", "KAPE", "Autopsy", "Registry Explorer"],
+      title: "Systems & Identity",
+      items: ["Linux", "Windows", "Active Directory", "Kerberos"],
     },
     {
-      title: "Detection Engineering",
-      items: ["Detection-as-code", "Tuning", "False positives", "CI checks"],
+      title: "Penetration Testing",
+      items: ["OWASP Top 10", "Burp Suite", "SQLi/XSS", "Web app testing"],
     },
   ],
 
   experience: [
     {
-      period: "20XX — present",
-      role: "Role title",
-      org: "Organisation",
+      period: "2023 — present",
+      role: "Basketball Referee",
+      org: "Egyptian Basketball Federation (EBF)",
       points: [
-        "One line on the scope you own and the queue you work.",
-        "One line on a detection, playbook or process you changed.",
+        "Officiate competitive games while applying FIBA/EBF rules consistently and making real-time decisions under pressure.",
+        "Coordinate with co-referees and organizers, and keep up with ongoing rule and training updates.",
       ],
     },
     {
-      period: "20XX — 20XX",
-      role: "Role title",
-      org: "Organisation",
+      period: "Sep 2023 — Dec 2023",
+      role: "Web Application Penetration Testing Intern",
+      org: "Chaitanya Cyber Strix Technologies Pvt Ltd",
       points: [
-        "One line on what you built or investigated here.",
-        "One line on the tooling you picked up.",
+        "Performed vulnerability assessments and penetration tests on web applications following OWASP Top 10 methodology.",
+        "Identified and documented SQL injection and XSS issues with practical remediation recommendations.",
+      ],
+    },
+    {
+      period: "Apr 2023 — Dec 2023",
+      role: "Telesales Representative",
+      org: "Vodafone",
+      points: [
+        "Handled outbound customer calls, explained solutions clearly, and followed company protocols under pressure.",
+        "Worked in a fast-paced team, prioritising tasks and meeting daily targets.",
       ],
     },
   ],
 
   projects: [
     {
-      title: "Investigation 01",
+      title: "dPhish CTF 2026 — Top 10 Contestant",
       summary:
-        "What the case was, what the logs showed, how you scoped it, and what changed afterwards. Two or three lines. Add a screenshot from your SIEM in public/work/ and set `image`.",
-      tags: ["investigation", "windows", "dfir"],
+        "Ranked in the top 10 of a phishing-focused CTF by analysing email evidence, classifying attacks, and documenting the investigation chain under time pressure.",
+      tags: ["ctf", "phishing", "email-analysis", "threat-investigation"],
+      href: "https://github.com/Zeus0x01/soc-portfolio/tree/main/content/ctf-writeups",
       featured: true,
     },
     {
-      title: "Detection project",
-      summary: "What it detects, why the rule is written that way, and what it replaced.",
-      tags: ["sigma", "splunk"],
+      title: "ISO/IEC 27001:2022 ISMS Implementation — SoukLine",
+      summary:
+        "Designed a full ISMS for a fictional e-commerce platform: scope, risk assessment, Annex A controls, Statement of Applicability, and PDCA documentation.",
+      tags: ["grc", "iso-27001", "isms", "risk-assessment"],
+      featured: true,
     },
     {
-      title: "Hunting project",
-      summary: "The hypothesis, the data source, and what the hunt found.",
-      tags: ["hunting", "kql"],
-    },
-    {
-      title: "Tooling project",
-      summary: "A small script or pipeline that removed manual work from triage.",
-      tags: ["python", "automation"],
+      title: "SOC Notes — Portfolio & CMS",
+      summary:
+        "A Neon Postgres-backed Next.js portfolio and CMS for publishing investigation notes, course summaries, and CTF write-ups.",
+      tags: ["nextjs", "neon", "postgres", "cms"],
+      href: "https://github.com/Zeus0x01/soc-portfolio",
+      featured: false,
     },
   ],
 
   certifications: [
-    { name: "Certification name", issuer: "Issuer", year: "20XX" },
-    { name: "Certification name", issuer: "Issuer", year: "20XX" },
+    {
+      name: "eLearnSecurity Junior Penetration Tester (eJPT)",
+      issuer: "INE Security",
+      year: "—",
+    },
+    {
+      name: "Certified AppSec Practitioner (CAP)",
+      issuer: "The SecOps Group",
+      year: "—",
+    },
+    { name: "Cisco CyberOps Associate", issuer: "Cisco", year: "—" },
+    { name: "CCNA v7 — Network Fundamentals", issuer: "Cisco", year: "—" },
   ],
 
   training: [
-    { name: "Course or training name", issuer: "Provider", year: "20XX" },
-    { name: "Course or training name", issuer: "Provider", year: "20XX" },
-    { name: "Course or training name", issuer: "Provider", year: "20XX" },
+    {
+      name: "ISO/IEC 27001:2022 ISMS Fundamentals",
+      issuer: "ISO/IEC",
+      year: "2026",
+    },
+    { name: "TryHackMe SOC Level 1", issuer: "TryHackMe", year: "2025" },
+    { name: "SEC450 — Blue Team Fundamentals", issuer: "SANS", year: "2025" },
+    { name: "MaharaTech Linux Admin I", issuer: "MaharaTech", year: "—" },
+    {
+      name: "OSINT Fundamentals & Pre-Security",
+      issuer: "TryHackMe",
+      year: "—",
+    },
+    {
+      name: "MaharaTech Malware Analysis Fundamentals",
+      issuer: "MaharaTech",
+      year: "2025",
+    },
   ],
 
   lab: {
     intro:
-      "A small range I keep for testing detections before they go anywhere near production. Replace this with your own setup, or delete the section.",
+      "A small analysis range for replaying PCAPs, Windows event logs, and malware triage exercises before writing them up.",
     nodes: [
-      { label: "hypervisor", detail: "proxmox · 3 vms" },
-      { label: "domain", detail: "windows server" },
+      { label: "hypervisor", detail: "virtualbox · 2 vms" },
+      { label: "domain", detail: "windows server · active directory" },
       { label: "victim", detail: "windows 10 · sysmon" },
-      { label: "siem", detail: "splunk free" },
+      { label: "siem", detail: "splunk free · sentinel" },
     ],
-    stack: ["sysmon", "zeek", "suricata", "velociraptor", "atomic red team"],
+    stack: ["sysmon", "zeek", "suricata", "wireshark", "volatility", "yara"],
   },
 
   contact: {
     headline: "Let's talk detection.",
-    body: "Open to SOC and detection engineering work, and to questions about anything in the notes. The fastest way to reach me is email.",
-    links: [
-      { label: "email", href: "mailto:you@example.com" },
-      { label: "github", href: "https://github.com/your-handle" },
-      { label: "linkedin", href: "https://linkedin.com/in/your-handle" },
-    ],
+    body: "Open to SOC, detection, and GRC work. The fastest way to reach me is GitHub.",
+    links: [{ label: "github", href: "https://github.com/Zeus0x01" }],
   },
 };

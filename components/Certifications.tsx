@@ -20,7 +20,9 @@ function CertList({
             <li className="cert" data-stagger key={`${item.name}-${index}`}>
               <span className="cert__name">{item.name}</span>
               <span className="cert__issuer">{item.issuer}</span>
-              <span className="cert__year">{item.year}</span>
+              {item.year && item.year !== "—" ? (
+                <span className="cert__year">{item.year}</span>
+              ) : null}
             </li>
           ))}
         </ul>
