@@ -1,0 +1,4 @@
+---
+title: Bad
+accent: purple
+---
